@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" width="100%" height="100%">
+  <defs>
+    <linearGradient id="wbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <style>
+      .whdr { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; fill: #cbd5e1; letter-spacing: 1px; }
+      .stepTitle { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .stepCmd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #94a3b8; }
+      .s1 { animation: stepGlow 4s ease-in-out infinite; }
+      .s2 { animation: stepGlow 4s ease-in-out 1s infinite; }
+      .s3 { animation: stepGlow 4s ease-in-out 2s infinite; }
+      .s4 { animation: stepGlow 4s ease-in-out 3s infinite; }
+      @keyframes stepGlow {
+        0%, 100% { stroke-opacity: 0.45; }
+        25% { stroke-opacity: 1; }
+      }
+      .barAnim { animation: barSlide 4s linear infinite; }
+      @keyframes barSlide {
+        0% { width: 0px; }
+        100% { width: 870px; }
+      }
+    </style>
+  </defs>
+
+  <rect width="920" height="220" rx="14" fill="url(#wbg)" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="25" y="30" class="whdr">DIAGNOSTIC EXECUTION SEQUENCE · AUTOMATED TRIAGE TO SAFE REMEDIATION</text>
+
+  <!-- Animated Progress Track -->
+  <rect x="25" y="45" width="870" height="3" rx="1.5" fill="#1e293b"/>
+  <rect x="25" y="45" width="0" height="3" rx="1.5" fill="#38bdf8" class="barAnim"/>
+
+  <!-- Step 1 -->
+  <rect x="25" y="68" width="202" height="125" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6" class="s1"/>
+  <text x="40" y="94" class="stepTitle">1. Trigger &amp; Collect</text>
+  <text x="40" y="118" class="stepCmd">kubectl describe pod</text>
+  <text x="40" y="136" class="stepCmd">kubectl logs --previous</text>
+  <text x="40" y="154" class="stepCmd">kubectl get events</text>
+  <text x="40" y="176" class="stepCmd" fill="#38bdf8">Status: Streamed</text>
+
+  <!-- Step 2 -->
+  <rect x="247" y="68" width="202" height="125" rx="10" fill="#0f172a" stroke="#818cf8" stroke-width="1.6" class="s2"/>
+  <text x="262" y="94" class="stepTitle">2. Correlate State</text>
+  <text x="262" y="118" class="stepCmd">• Rollout &amp; ReplicaSet</text>
+  <text x="262" y="136" class="stepCmd">• Endpoints &amp; CoreDNS</text>
+  <text x="262" y="154" class="stepCmd">• Secret / Env Sanitizer</text>
+  <text x="262" y="176" class="stepCmd" fill="#818cf8">Status: Context Built</text>
+
+  <!-- Step 3 -->
+  <rect x="469" y="68" width="202" height="125" rx="10" fill="#0f172a" stroke="#c084fc" stroke-width="1.6" class="s3"/>
+  <text x="484" y="94" class="stepTitle">3. AI Root Cause</text>
+  <text x="484" y="118" class="stepCmd">• CrashLoopBackOff</text>
+  <text x="484" y="136" class="stepCmd">• Missing DATABASE_URL</text>
+  <text x="484" y="154" class="stepCmd">• Confidence: 94%</text>
+  <text x="484" y="176" class="stepCmd" fill="#c084fc">Status: Fix Generated</text>
+
+  <!-- Step 4 -->
+  <rect x="691" y="68" width="204" height="125" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.6" class="s4"/>
+  <text x="706" y="94" class="stepTitle">4. Human Verify</text>
+  <text x="706" y="118" class="stepCmd">• Audit GitOps YAML</text>
+  <text x="706" y="136" class="stepCmd">• Check Limits / Metrics</text>
+  <text x="706" y="154" class="stepCmd">• Validate in Non-Prod</text>
+  <text x="706" y="176" class="stepCmd" fill="#34d399">Status: Safe to Apply</text>
+</svg>
